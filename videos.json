@@ -1,8 +1,9 @@
 [
   {
-    "videoId": "YOUR_YOUTUBE_VIDEO_ID",
-    "title": "Replace this with your video title",
+    "videoId": "xPy4S8XfDJQ",
+    "title": "Everything You Need to Know About Circuit Breaker Pattern",
     "topic": "Java",
-    "description": "A short description of the video."
+    "description": "This video explains the architecture behind a circuit breaker and how it manages communication between services. You will learn to identify when a system is failing and how to stop requests to faulty services to maintain overall stability.
+"
   }
 ]
