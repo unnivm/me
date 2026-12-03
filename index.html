@@ -48,9 +48,24 @@
         <input id="videoSearch" class="video-search" type="search" placeholder="Search videos…" aria-label="Search videos">
         <select id="videoCategory" class="video-category" aria-label="Filter videos by category"><option value="all">All topics</option></select>
       </div>
-      <div class="video-grid" id="videoGrid" aria-live="polite"></div>
+      <div class="video-grid" id="videoGrid" aria-live="polite">
+        <article class="video-card">
+          <a class="video-frame" href="https://youtu.be/xPy4S8XfDJQ" target="_blank" rel="noreferrer" aria-label="Watch technical video 1 on YouTube">
+            <img src="https://img.youtube.com/vi/xPy4S8XfDJQ/hqdefault.jpg" alt="Thumbnail for technical video 1" loading="lazy">
+            <span class="video-play" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy"><span class="video-topic">TECHNICAL</span><h3>Technical video 1</h3><p>Watch this video on YouTube.</p><a class="video-watch" href="https://youtu.be/xPy4S8XfDJQ" target="_blank" rel="noreferrer">Watch on YouTube ↗</a></div>
+        </article>
+        <article class="video-card">
+          <a class="video-frame" href="https://youtu.be/KqaOkv4os4w" target="_blank" rel="noreferrer" aria-label="Watch technical video 2 on YouTube">
+            <img src="https://img.youtube.com/vi/KqaOkv4os4w/hqdefault.jpg" alt="Thumbnail for technical video 2" loading="lazy">
+            <span class="video-play" aria-hidden="true">▶</span>
+          </a>
+          <div class="video-copy"><span class="video-topic">TECHNICAL</span><h3>Technical video 2</h3><p>Watch this video on YouTube.</p><a class="video-watch" href="https://youtu.be/KqaOkv4os4w" target="_blank" rel="noreferrer">Watch on YouTube ↗</a></div>
+        </article>
+      </div>
       <div class="video-pagination" id="videoPagination" aria-label="Video pages"></div>
-      <p class="video-edit-note">Manage your video collection in <code>videos.json</code>. Add one entry per video—no need to edit JavaScript.</p>
+      
     </section>
     <section class="services-section" id="services"><div class="section-wrap section-block"><div class="section-heading"><div><div class="section-label"><span></span>03 / HOW I CAN HELP</div><h2>Turn complexity<br><span class="muted-heading">into a clear plan.</span></h2></div><p class="section-intro">Focused engagements for teams that need experienced engineering judgment—not another generic technology implementation.</p></div><div class="service-grid" id="serviceGrid"></div></div></section>
     <section class="section-wrap section-block" id="approach"><div class="section-heading"><div><div class="section-label"><span></span>04 / ENGINEERING APPROACH</div><h2>Decisions backed<br><span class="muted-heading">by evidence.</span></h2></div><p class="section-intro">Good architecture is not about choosing the newest tool. It's about understanding the workload, constraints and failure modes—and making trade-offs visible.</p></div><div class="approach-layout"><div class="approach-visual"><div class="approach-ring ring-a"></div><div class="approach-ring ring-b"></div><div class="approach-core"><i data-lucide="cpu"></i><span>THE<br>SYSTEM</span></div><div class="approach-node node-a">LATENCY</div><div class="approach-node node-b">CAPACITY</div><div class="approach-node node-c">FAILURE</div><div class="approach-node node-d">COST</div></div><div class="principles" id="principles"></div></div></section>
@@ -60,6 +75,6 @@
   <footer class="footer"><a href="#home" class="brand"><span class="brand-mark">S<span>.</span></span><span>SYSTEMS / ARCHITECTURE</span></a><span>BUILT AROUND CLARITY, MEASURED IN RESULTS.</span><a href="mailto:YOUR_EMAIL@example.com"><i data-lucide="mail"></i> GET IN TOUCH</a></footer>
 </div>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script type="module" src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

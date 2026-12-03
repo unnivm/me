@@ -1,5 +1,3 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.js';
-
 const projects = [
   { number:'01', tag:'PERFORMANCE ENGINEERING', title:'Spring Boot Performance Lab', description:'A reproducible environment for finding the limits of a Java backend: connection pool pressure, slow queries, thread contention and JVM memory behaviour.', stack:['Java','Spring Boot','PostgreSQL','JFR','k6'], status:'IN PROGRESS', icon:'activity', outcomes:['Baseline throughput and tail latency','Profile CPU, allocation and lock contention','Publish measured before / after results'] },
   { number:'02', tag:'EVENT-DRIVEN ARCHITECTURE', title:'Distributed Order Processing', description:'A reference architecture exploring asynchronous workflows, idempotency, eventual consistency and recovery from partial failures.', stack:['Kafka','Spring Boot','Redis','PostgreSQL'], status:'PLANNED', icon:'workflow', outcomes:['Document saga and transaction boundaries','Exercise retries, duplicates and dead letters','Measure consumer lag and recovery behaviour'] },
@@ -31,7 +29,11 @@ const videoSearch = document.querySelector('#videoSearch');
 const videoCategory = document.querySelector('#videoCategory');
 const videoPagination = document.querySelector('#videoPagination');
 const videosPerPage = 12;
-let allVideos = [];
+// Keep a built-in first video so the gallery still works if videos.json cannot be fetched.
+let allVideos = [
+  { videoId: 'xPy4S8XfDJQ', title: 'Technical video 1', topic: 'Technical', description: 'Watch this video on YouTube.' },
+  { videoId: 'KqaOkv4os4w', title: 'Technical video 2', topic: 'Technical', description: 'Watch this video on YouTube.' }
+];
 let currentVideoPage = 1;
 
 function renderVideos() {
@@ -71,8 +73,8 @@ async function loadVideos() {
     const categories = [...new Set(allVideos.map(v => v.topic || 'Other'))].sort();
     videoCategory.innerHTML = '<option value="all">All topics</option>' + categories.map(c => `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`).join('');
   } catch (error) {
-    console.error(error);
-    allVideos = [];
+    // videos.json is optional; retain the built-in video entry as a fallback.
+    console.warn('Using built-in video list because videos.json could not be loaded.', error);
   }
   renderVideos();
 }
@@ -117,9 +119,17 @@ mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () 
 window.lucide?.createIcons();
 
 // Three.js animated network sphere. If WebGL is unavailable, the rest of the portfolio still works.
-function createNetworkScene() {
+async function createNetworkScene() {
   const container = document.querySelector('#networkScene');
   if (!container) return;
+  let THREE;
+  try {
+    // Load Three.js independently so a CDN/WebGL problem cannot stop the video gallery.
+    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.js');
+  } catch (error) {
+    console.warn('Three.js could not be loaded; continuing without the 3D scene.', error);
+    return;
+  }
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'low-power' }); }
   catch (error) { console.warn('WebGL is unavailable; showing the static portfolio background.', error); return; }

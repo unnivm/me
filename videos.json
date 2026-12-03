@@ -1,9 +1,14 @@
 [
   {
     "videoId": "xPy4S8XfDJQ",
-    "title": "Everything You Need to Know About Circuit Breaker Pattern",
-    "topic": "Java",
-    "description": "This video explains the architecture behind a circuit breaker and how it manages communication between services. You will learn to identify when a system is failing and how to stop requests to faulty services to maintain overall stability.
-"
+    "title": "Technical video 1",
+    "topic": "Technical",
+    "description": "Watch this video on YouTube."
+  },
+  {
+    "videoId": "KqaOkv4os4w",
+    "title": "Technical video 2",
+    "topic": "Technical",
+    "description": "Watch this video on YouTube."
   }
 ]

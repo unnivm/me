@@ -1,6 +1,6 @@
 # Static 3D Architecture Portfolio
 
-A framework-free portfolio built with HTML, CSS and vanilla JavaScript. The animated network visual uses Three.js from a CDN; icons use Lucide from a CDN. No npm, React, Vite, build step or GitHub Actions workflow is required.
+A framework-free portfolio built with HTML, CSS and vanilla JavaScript. The animated network visual loads Three.js dynamically from a CDN; icons use Lucide from a CDN. If Three.js cannot load, the rest of the page—including the video gallery—continues to work. No npm, React, Vite, build step or GitHub Actions workflow is required.
 
 ## Files
 
@@ -53,3 +53,8 @@ Example entry:
 The video ID is the part after `v=` in a YouTube watch URL. For a Shorts URL, use the part after `/shorts/`. Separate entries with commas. The gallery supports search, topic filtering and pagination (12 videos per page).
 
 After editing `videos.json`, commit and push the file to GitHub. GitHub Pages will serve the updated catalogue.
+
+
+## Current video entries
+
+The supplied `videos.json` includes both videos provided: `xPy4S8XfDJQ` and `KqaOkv4os4w`. The gallery automatically builds YouTube thumbnail URLs from each video ID; no image files need to be added.
