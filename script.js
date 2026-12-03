@@ -24,6 +24,69 @@ projectList.innerHTML = projects.map(p => `
     <div class="project-details" hidden><strong>WHAT THIS WORK DEMONSTRATES</strong><ul>${p.outcomes.map(o=>`<li><i data-lucide="check"></i>${o}</li>`).join('')}</ul>${p.link?`<a href="${p.link}" target="_blank" rel="noreferrer">View repository <i data-lucide="arrow-up-right"></i></a>`:''}</div>
   </article>`).join('');
 
+
+// Video catalogue is maintained separately in videos.json for easy bulk updates.
+const videoGrid = document.querySelector('#videoGrid');
+const videoSearch = document.querySelector('#videoSearch');
+const videoCategory = document.querySelector('#videoCategory');
+const videoPagination = document.querySelector('#videoPagination');
+const videosPerPage = 12;
+let allVideos = [];
+let currentVideoPage = 1;
+
+function renderVideos() {
+  const term = (videoSearch?.value || '').trim().toLowerCase();
+  const category = videoCategory?.value || 'all';
+  const filtered = allVideos.filter(video => {
+    const text = `${video.title || ''} ${video.topic || ''} ${video.description || ''}`.toLowerCase();
+    return text.includes(term) && (category === 'all' || (video.topic || 'Other') === category);
+  });
+  const pageCount = Math.max(1, Math.ceil(filtered.length / videosPerPage));
+  currentVideoPage = Math.min(currentVideoPage, pageCount);
+  const visible = filtered.slice((currentVideoPage - 1) * videosPerPage, currentVideoPage * videosPerPage);
+
+  videoGrid.innerHTML = visible.length ? visible.map(video => {
+    const id = encodeURIComponent(video.videoId);
+    const title = video.title || 'Technical video';
+    const url = `https://www.youtube.com/watch?v=${id}`;
+    return `<article class="video-card">
+      <a class="video-frame" href="${url}" target="_blank" rel="noreferrer" aria-label="Watch ${title.replace(/"/g, '&quot;')} on YouTube">
+        <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Thumbnail for ${title.replace(/"/g, '&quot;')}" loading="lazy">
+        <span class="video-play"><i data-lucide="play"></i></span>
+      </a>
+      <div class="video-copy"><span class="video-topic">${video.topic || 'TECHNICAL VIDEO'}</span><h3>${title}</h3><p>${video.description || ''}</p><a class="video-watch" href="${url}" target="_blank" rel="noreferrer">Watch on YouTube <i data-lucide="arrow-up-right"></i></a></div>
+    </article>`;
+  }).join('') : `<div class="video-empty"><div class="video-empty-icon"><i data-lucide="youtube"></i></div><div><h3>${allVideos.length ? 'No matching videos' : 'Your videos will appear here'}</h3><p>${allVideos.length ? 'Try another search or topic.' : 'Add your YouTube videos to videos.json in the repository root.'}</p></div></div>`;
+
+  videoPagination.innerHTML = pageCount > 1 ? `<button class="video-page-button" data-page="${currentVideoPage - 1}" ${currentVideoPage === 1 ? 'disabled' : ''}>Previous</button><span>Page ${currentVideoPage} of ${pageCount} · ${filtered.length} videos</span><button class="video-page-button" data-page="${currentVideoPage + 1}" ${currentVideoPage === pageCount ? 'disabled' : ''}>Next</button>` : `<span>${filtered.length} video${filtered.length === 1 ? '' : 's'}</span>`;
+  window.lucide?.createIcons();
+}
+
+async function loadVideos() {
+  try {
+    const response = await fetch('./videos.json');
+    if (!response.ok) throw new Error(`Could not load videos.json (${response.status})`);
+    const data = await response.json();
+    allVideos = Array.isArray(data) ? data.filter(v => v.videoId) : [];
+    const categories = [...new Set(allVideos.map(v => v.topic || 'Other'))].sort();
+    videoCategory.innerHTML = '<option value="all">All topics</option>' + categories.map(c => `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`).join('');
+  } catch (error) {
+    console.error(error);
+    allVideos = [];
+  }
+  renderVideos();
+}
+videoSearch?.addEventListener('input', () => { currentVideoPage = 1; renderVideos(); });
+videoCategory?.addEventListener('change', () => { currentVideoPage = 1; renderVideos(); });
+videoPagination?.addEventListener('click', event => {
+  const button = event.target.closest('[data-page]');
+  if (!button || button.disabled) return;
+  currentVideoPage = Number(button.dataset.page);
+  renderVideos();
+  document.querySelector('#videos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+loadVideos();
+
 document.querySelector('#serviceGrid').innerHTML = services.map((s,i)=>`<article class="service-card"><div class="service-number">0${i+1}</div><i class="service-icon" data-lucide="${s.icon}"></i><h3>${s.title}</h3><p>${s.text}</p><div class="service-deliver"><span>DELIVERABLES</span>${s.deliver}</div></article>`).join('');
 document.querySelector('#principles').innerHTML = principles.map(([title,desc],i)=>`<div class="principle"><span class="principle-index">0${i+1}</span><div><h3>${title}</h3><p>${desc}</p></div><i data-lucide="chevron-right"></i></div>`).join('');
 

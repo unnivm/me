@@ -1,0 +1,8 @@
+[
+  {
+    "videoId": "YOUR_YOUTUBE_VIDEO_ID",
+    "title": "Replace this with your video title",
+    "topic": "Java",
+    "description": "A short description of the video."
+  }
+]

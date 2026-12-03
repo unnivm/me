@@ -33,3 +33,23 @@ Project statuses are intentionally transparent. Update them as your work progres
 - Internet access is required for Google Fonts, Lucide icons and the Three.js CDN import.
 - The rest of the portfolio remains readable if the 3D scene cannot initialize.
 - No backend or build process is required.
+
+
+## Managing a large video library
+
+All video entries live in `videos.json` in the repository root. Add one JSON object per YouTube video. You do not need to edit `script.js` when adding videos.
+
+Example entry:
+
+```json
+{
+  "videoId": "abc123xyz",
+  "title": "Understanding Java thread pools",
+  "topic": "Java",
+  "description": "A practical explanation of thread pool behaviour."
+}
+```
+
+The video ID is the part after `v=` in a YouTube watch URL. For a Shorts URL, use the part after `/shorts/`. Separate entries with commas. The gallery supports search, topic filtering and pagination (12 videos per page).
+
+After editing `videos.json`, commit and push the file to GitHub. GitHub Pages will serve the updated catalogue.
