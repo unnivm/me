@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Java, distributed systems and performance architecture. Helping engineering teams build reliable, scalable backend systems.">
+  <title>Systems Architect — Performance · Scale · Reliability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="site-shell">
+  <div class="noise"></div>
+  <header class="topbar">
+    <a href="#home" class="brand"><span class="brand-mark">S<span>.</span></span><span>SYSTEMS<span class="brand-muted"> / ARCHITECTURE</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <nav class="nav" id="mainNav">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Let's talk <i data-lucide="arrow-up-right"></i></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="availability"><span class="pulse-dot"></span> AVAILABLE FOR SELECT CONSULTING &amp; ENGINEERING ROLES</div>
+        <p class="eyebrow">JAVA · DISTRIBUTED SYSTEMS · PERFORMANCE</p>
+        <h1>Make systems<br><span class="gradient-text">scale with intent.</span></h1>
+        <p class="hero-lede">I help engineering teams understand what's slowing their systems down, remove throughput bottlenecks, and design architectures that stay reliable as they grow.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">Explore selected work <i data-lucide="arrow-up-right"></i></a><a class="button button-quiet" href="#contact">Discuss a challenge <i data-lucide="arrow-right"></i></a></div>
+        <div class="hero-proof"><div><strong>10+</strong><span>YEARS IN SOFTWARE<br>ENGINEERING*</span></div><i></i><div><strong>JVM</strong><span>PERFORMANCE &amp;<br>BACKEND SYSTEMS</span></div><i></i><div><strong>01</strong><span>ENGINEERING<br>MINDSET: MEASURE</span></div></div>
+        <p class="micro-note">*Update this experience figure to match your verified professional timeline.</p>
+      </div>
+      <div class="hero-visual"><div class="visual-glow"></div><div class="network-scene" id="networkScene" role="img" aria-label="Animated 3D network of connected systems"></div><div class="orbit-label orbit-top"><span class="tiny-dot mint"></span> DISTRIBUTED</div><div class="orbit-label orbit-bottom"><span class="tiny-dot violet"></span> OBSERVABLE BY DESIGN</div><div class="visual-index">FIG. 01 <span>CONNECTED SYSTEMS</span></div></div>
+      <a class="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i data-lucide="arrow-down-right"></i></a>
+    </section>
+    <section class="signal-strip"><div class="signal-inner"><span>ARCHITECTURE</span><b>✳</b><span>THROUGHPUT</span><b>✳</b><span>RELIABILITY</span><b>✳</b><span>OBSERVABILITY</span><b>✳</b><span>JAVA ECOSYSTEM</span></div></section>
+    <section class="section-wrap section-block" id="work">
+      <div class="section-heading"><div><div class="section-label"><span></span>01 / SELECTED WORK</div><h2>Engineering work.<br><span class="muted-heading">Not just technology lists.</span></h2></div><p class="section-intro">A growing body of practical work focused on the problems behind scalable backend systems. Project status is stated transparently.</p></div>
+      <div class="project-list" id="projectList"></div>
+      <p class="honesty-note"><span class="tiny-dot mint"></span> Portfolio status is intentionally transparent: planned experiments are not presented as completed client results.</p>
+    </section>
+    <section class="services-section" id="services"><div class="section-wrap section-block"><div class="section-heading"><div><div class="section-label"><span></span>02 / HOW I CAN HELP</div><h2>Turn complexity<br><span class="muted-heading">into a clear plan.</span></h2></div><p class="section-intro">Focused engagements for teams that need experienced engineering judgment—not another generic technology implementation.</p></div><div class="service-grid" id="serviceGrid"></div></div></section>
+    <section class="section-wrap section-block" id="approach"><div class="section-heading"><div><div class="section-label"><span></span>03 / ENGINEERING APPROACH</div><h2>Decisions backed<br><span class="muted-heading">by evidence.</span></h2></div><p class="section-intro">Good architecture is not about choosing the newest tool. It's about understanding the workload, constraints and failure modes—and making trade-offs visible.</p></div><div class="approach-layout"><div class="approach-visual"><div class="approach-ring ring-a"></div><div class="approach-ring ring-b"></div><div class="approach-core"><i data-lucide="cpu"></i><span>THE<br>SYSTEM</span></div><div class="approach-node node-a">LATENCY</div><div class="approach-node node-b">CAPACITY</div><div class="approach-node node-c">FAILURE</div><div class="approach-node node-d">COST</div></div><div class="principles" id="principles"></div></div></section>
+    <section class="about-section" id="about"><div class="section-wrap section-block about-grid"><div><div class="section-label"><span></span>04 / ABOUT</div><h2>Pragmatic by design.<br><span class="muted-heading">Curious by default.</span></h2></div><div class="about-copy"><p class="about-lede">I'm a Java-focused software engineer building toward architecture and performance consulting—working at the intersection of backend engineering, distributed systems and observability.</p><p>My current technical focus includes Spring Boot, JVM behaviour, PostgreSQL, event-driven systems and instrumentation. I value clear reasoning, reproducible experiments and architecture decisions that teams can operate confidently.</p><div class="expertise-grid"><div><i data-lucide="braces"></i><span>JAVA &amp; JVM</span></div><div><i data-lucide="database"></i><span>DATA SYSTEMS</span></div><div><i data-lucide="network"></i><span>DISTRIBUTED SYSTEMS</span></div><div><i data-lucide="shield-check"></i><span>RELIABILITY</span></div><div><i data-lucide="zap"></i><span>PERFORMANCE</span></div><div><i data-lucide="workflow"></i><span>OBSERVABILITY</span></div></div></div></div></section>
+    <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><div><div class="section-label"><span></span>05 / START A CONVERSATION</div><h2>Have a system<br>that needs to <span class="gradient-text">scale?</span></h2><p>Tell me what you're building, where it hurts, and what better looks like. We can start with a focused technical conversation.</p></div><div class="contact-card"><span class="contact-card-label">OPEN TO</span><strong>Architecture consulting<br>Performance engineering<br>Senior / Staff engineering roles</strong><a class="contact-link" href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com <i data-lucide="arrow-up-right"></i></a><div class="social-links"><a href="https://github.com/unnivm" target="_blank" rel="noreferrer"><i data-lucide="github"></i> GitHub</a><a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noreferrer"><i data-lucide="linkedin"></i> LinkedIn</a></div></div></div></section>
+  </main>
+  <footer class="footer"><a href="#home" class="brand"><span class="brand-mark">S<span>.</span></span><span>SYSTEMS / ARCHITECTURE</span></a><span>BUILT AROUND CLARITY, MEASURED IN RESULTS.</span><a href="mailto:YOUR_EMAIL@example.com"><i data-lucide="mail"></i> GET IN TOUCH</a></footer>
+</div>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
